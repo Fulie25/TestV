@@ -1,0 +1,22 @@
+# Sintesis dengan Yosys (open-source). Jalankan dari ROOT repo:
+#   yosys -s synthesis/synth.ys        (atau: bash synthesis/run_yosys.sh)
+# Hasil di synthesis/output/
+
+read_verilog rtl/dff_hc74.v rtl/counter2bit.v rtl/decoder_tens.v rtl/decoder_ones.v rtl/fp_top.v
+hierarchy -check -top fp_top
+
+# ---------- TAHAP 1: RTL (setelah proc: register + gate/operator, hierarki dipertahankan) ----------
+proc
+opt_clean
+show -format svg -prefix synthesis/output/rtl_fp_top        -notitle fp_top
+show -format svg -prefix synthesis/output/rtl_counter2bit   -notitle counter2bit
+show -format svg -prefix synthesis/output/rtl_decoder_tens  -notitle decoder_tens
+show -format svg -prefix synthesis/output/rtl_decoder_ones  -notitle decoder_ones
+show -format svg -prefix synthesis/output/rtl_dff_hc74      -notitle dff_hc74
+
+# ---------- TAHAP 2: Sintesis ke gate dasar (satu level, tanpa hierarki) ----------
+synth -top fp_top -flatten
+opt_clean -purge          # buang kabel/BUF perantara supaya diagram bersih
+tee -o synthesis/output/laporan_gate.txt stat
+write_verilog -noattr synthesis/output/fp_top_gate_netlist.v
+show -format svg -prefix synthesis/output/gate_fp_top -notitle fp_top

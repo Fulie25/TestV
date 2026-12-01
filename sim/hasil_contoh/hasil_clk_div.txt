@@ -1,0 +1,3 @@
+VCD info: dumpfile tb_clk_div.vcd opened for output.
+HASIL: clk_div BENAR (periode = 80 ns = 8 x 10 ns)
+tb/tb_clk_div.v:19: $finish called at 135000 (1ps)
