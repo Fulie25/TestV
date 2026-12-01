@@ -1,0 +1,13 @@
+# hasil simulasi yang bisa dibuat ulang
+sim/output/
+# file kerja simulator
+work/
+transcript
+vsim.wlf
+*.vcd
+*.vvp
+# Quartus
+db/
+incremental_db/
+output_files/
+*.qws
