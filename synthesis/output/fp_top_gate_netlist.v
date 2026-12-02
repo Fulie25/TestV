@@ -18,19 +18,21 @@ module fp_top(clk, clr_n, seg_tens, seg_ones, s1, s0);
   wire \u_ones.b ;
   wire \u_ones.d ;
   wire \u_ones.e ;
+  wire \u_tens.b ;
   wire \u_tens.e ;
-  assign \u_tens.e  = s0 & s1;
-  assign \u_ones.e  = ~(s0 & s1);
+  assign \u_tens.e  = s1 & s0;
+  assign \u_ones.e  = ~(s1 & s0);
   assign \u_cnt.d0  = ~s0;
-  assign \u_cnt.d1  = s0 ^ s1;
+  assign \u_cnt.d1  = ~s1;
+  assign \u_tens.b  = s1 ^ s0;
   assign \u_ones.b  = s0 & ~(s1);
   assign \u_ones.d  = s1 & ~(s0);
   always @(posedge clk, negedge clr_n)
     if (!clr_n) s0 <= 1'h0;
     else s0 <= \u_cnt.d0 ;
-  always @(posedge clk, negedge clr_n)
+  always @(negedge s0, negedge clr_n)
     if (!clr_n) s1 <= 1'h0;
     else s1 <= \u_cnt.d1 ;
-  assign seg_tens = { 1'h0, \u_cnt.d1 , \u_ones.d , \u_cnt.d0 , \u_tens.e , \u_tens.e , 1'h0 };
+  assign seg_tens = { 1'h0, \u_tens.b , \u_ones.d , \u_cnt.d0 , \u_tens.e , \u_tens.e , 1'h0 };
   assign seg_ones = { s1, \u_ones.b , 1'h0, \u_ones.d , \u_ones.e , s1, \u_ones.d  };
 endmodule

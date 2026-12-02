@@ -15,6 +15,7 @@ Repo ini berisi kode **Verilog**, **testbench**, dan hasil **sintesis RTL**, dip
 | [`synthesis/`](synthesis) | Skrip sintesis (`synth.ys`, `run_yosys.sh`) dan hasilnya di `synthesis/output/`: diagram RTL (`rtl_*.svg`), diagram gate (`gate_fp_top.svg`), netlist (`fp_top_gate_netlist.v`), laporan jumlah gate (`laporan_gate.txt`) | **Sintesis RTL** |
 | [`sim/`](sim) | Skrip menjalankan simulasi (`run_iverilog.sh`, `sim_questa.do`) dan contoh hasil di `sim/hasil_contoh/` | Pendukung simulasi |
 | [`sandbox/`](sandbox) | `fp_all_in_one.v`: semua desain + testbench dalam satu file, untuk editor web satu-file | Pendukung |
+| [`laporan/`](laporan) | Bahan minimum laporan: state diagram, K-Map, tabel, skema, gambar RTL, hasil simulasi | Untuk laporan |
 | [`docs/`](docs) | [`DESAIN.md`](docs/DESAIN.md) (penjelasan rangkaian dan persamaan), [`PANDUAN_MENJALANKAN.md`](docs/PANDUAN_MENJALANKAN.md) (cara menjalankan di berbagai tool) | Dokumentasi |
 
 Aturan praktis: file di **`rtl/`** adalah rangkaian, file di **`tb/`** adalah alat uji rangkaian, dan isi **`synthesis/output/`** adalah gambar rangkaian hasil sintesis dari kode di `rtl/`.
@@ -24,7 +25,7 @@ Aturan praktis: file di **`rtl/`** adalah rangkaian, file di **`tb/`** adalah al
 | Modul | Fungsi |
 |---|---|
 | `dff_hc74` | 1 D flip-flop (meniru satu flip-flop 74HC74), clear asinkron aktif LOW |
-| `counter2bit` | Counter naik 2-bit: 00 → 01 → 10 → 11 → 00 (`D0 = S0'`, `D1 = S1 ⊕ S0`) |
+| `counter2bit` | Counter naik 2-bit **asinkron (ripple)**: 00 → 01 → 10 → 11 → 00 (`D0 = S0'`, `D1 = S1'`, clock FF1 = `S0'`) |
 | `decoder_tens` | Decoder digit kiri: A, 6, F, 3 |
 | `decoder_ones` | Decoder digit kanan: 9, 5, 1, d |
 | `fp_top` | **Top module**: counter + dua decoder |
@@ -50,7 +51,7 @@ OK  state=11  tampil=3D ...
 HASIL: SEMUA BENAR (A9 -> 65 -> F1 -> 3D -> A9)
 ```
 
-Hasil sintesis (Yosys): **2 flip-flop + 6 gate** (1 XOR, 3 AND, 1 NAND, 1 NOT). Gate yang fungsinya sama digabung
+Hasil sintesis (Yosys): **2 flip-flop + 7 gate** (1 XOR, 3 AND/ANDNOT, 1 NAND, 2 NOT; kedua NOT adalah `D = Q'` yang di PCB cukup memakai output Q̄). Gate yang fungsinya sama digabung
 oleh sintesis, sedangkan rangkaian solder memakai satu gate per segmen agar arus tiap output aman
 (lihat [`docs/DESAIN.md`](docs/DESAIN.md)).
 

@@ -52,7 +52,7 @@ Menghasilkan di `synthesis/output/`:
 - `rtl_fp_top.svg`, `rtl_counter2bit.svg`, `rtl_decoder_tens.svg`, `rtl_decoder_ones.svg`, `rtl_dff_hc74.svg`: gambar tingkat RTL.
 - `gate_fp_top.svg`: gambar setelah dipetakan ke gate dasar.
 - `fp_top_gate_netlist.v`: netlist gate-level.
-- `laporan_gate.txt`: jumlah cell (2 flip-flop, 6 gate).
+- `laporan_gate.txt`: jumlah cell (2 flip-flop, 7 gate termasuk 2 NOT untuk `D = Q'`).
 
 Buka file `.svg` dengan browser.
 
