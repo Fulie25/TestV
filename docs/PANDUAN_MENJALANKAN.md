@@ -55,25 +55,13 @@ Menghasilkan di `synthesis/output/`:
 
 Buka file `.svg` dengan browser.
 
-## 3. Quartus Prime (Lite) (belum diuji di sini; langkah mengikuti alur standar Quartus)
+## 3. Quartus Prime Lite
 
-Nama menu bisa sedikit berbeda antar versi.
+Panduan lengkap dari nol (instal, lisensi Questa gratis, proyek, RTL Viewer, testbench NativeLink) ada di
+[`README.md`](../README.md) bagian 0 sampai 3. Langkah Quartus belum diuji langsung di sini.
 
-**Membuat proyek**
-1. File → New Project Wizard. Nama proyek dan top-level entity: `fp_top`.
-2. Add Files: `rtl/dff_hc74.v`, `rtl/counter2bit.v`, `rtl/decoder_tens.v`, `rtl/decoder_ones.v`, `rtl/fp_top.v` (tanpa file `tb/`).
-3. Device: pilih apa saja (tidak berpengaruh untuk RTL).
-4. EDA Tool Settings: Simulation = Questa Intel FPGA, Format = Verilog HDL.
-
-**Cek sintaks + RTL Viewer**
-1. Processing → Start → Start Analysis & Elaboration. Panel Messages harus tanpa error.
-2. Tools → Netlist Viewers → RTL Viewer. Screenshot untuk laporan.
-
-**Simulasi testbench**
-- Cara A (langsung di Questa): buka Questa, File → Change Directory ke **root repo**, lalu ketik di Transcript: `do sim/sim_questa.do`
-- Cara B (NativeLink dari Quartus): Assignments → Settings → EDA Tool Settings → Simulation, isi Test Benches → New dengan Top level module `tb_fp_top` dan tambahkan `tb/tb_fp_top.v`. Lalu Tools → Run Simulation Tool → RTL Simulation.
-
-Catatan: Questa Intel FPGA Starter Edition bisa meminta file lisensi gratis dari Intel.
+Ringkas: proyek dengan top `fp_top` dan lima file `rtl/` (tanpa `tb/`); simulasi lewat Questa Intel FPGA dengan test bench `tb_fp_top`
+atau `do sim/sim_questa.do` dari root repo.
 
 ## 4. Sandbox Chip Merah Putih by Peruri (platform web)
 
