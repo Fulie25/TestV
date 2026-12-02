@@ -111,4 +111,4 @@ sudah punya output Q̄. Keduanya setara secara logika.
 
 - Hardware: clock dari NE555 (frekuensi diatur potensiometer, sekitar 0,3 – 6 Hz).
 - `clr_n` aktif LOW, asinkron. Tanpa reset, state awal saat dinyalakan acak, lalu counter berjalan normal.
-- `clk_div.v` hanya untuk versi FPGA: `f_out = f_in / (2 × DIV)`. Contoh: 50 MHz dengan `DIV = 25_000_000` menghasilkan 1 Hz.
+- Di simulasi, `clk` diberikan langsung oleh testbench (periode 20 ns). Di hardware, frekuensinya diatur NE555.

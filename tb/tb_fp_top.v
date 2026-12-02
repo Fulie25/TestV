@@ -2,7 +2,8 @@
 // Testbench self-checking untuk fp_top (versi koreksi)
 // Pengecekan dilakukan pada tepi TURUN clock supaya tidak terjadi race dengan tepi naik.
 // Memeriksa: (1) urutan state 00->01->10->11->00, (2) pola segmen A9, 65, F1, 3D,
-//            (3) clear asinkron (CLR aktif LOW) mengembalikan ke A9.
+//            (3) clear asinkron (CLR aktif LOW) mengembalikan ke A9,
+//            (4) counter bersifat ASINKRON (ripple): clock FF1 = S0', dan S1 hanya berubah saat S0 turun.
 module tb_fp_top;
     reg  clk   = 1'b0;
     reg  clr_n = 1'b0;
@@ -58,6 +59,23 @@ module tb_fp_top;
                          $time, {s1,s0}, nama(st_diharapkan), seg_tens, seg_ones);
         end
     endtask
+
+    // 4) Cek counter asinkron (ripple)
+    time t_s0_turun = 0;
+    always @(negedge dut.u_cnt.s0) t_s0_turun = $time;
+    always @(s1) begin
+        if (clr_n && $time != 0 && $time != t_s0_turun) begin
+            $display("[%t] SALAH: S1 berubah tanpa S0 turun (bukan counter asinkron)", $time);
+            errors = errors + 1;
+        end
+    end
+    initial begin
+        #1;
+        if (dut.u_cnt.ff1.clk !== dut.u_cnt.s0n) begin
+            $display("SALAH: clock FF1 bukan S0' (bukan counter asinkron)");
+            errors = errors + 1;
+        end
+    end
 
     initial begin
         $timeformat(-9, 0, " ns", 8);

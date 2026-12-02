@@ -14,7 +14,6 @@ Panduan ini umum untuk berbagai tool. Sebelum mulai, pahami tiga jenis file di r
 Aturan inti:
 - **Simulasi** = semua file `rtl/` + `tb/tb_fp_top.v`, **top = `tb_fp_top`**.
 - **Sintesis / RTL Viewer** = hanya file `rtl/`, **top = `fp_top`**. Jangan masukkan file `tb/`, karena testbench memakai delay (`#10`) yang tidak bisa disintesis.
-- `clk_div.v` tidak dipakai oleh `fp_top`; abaikan kecuali untuk FPGA.
 
 Daftar file desain yang dibutuhkan `fp_top`:
 `dff_hc74.v`, `counter2bit.v`, `decoder_tens.v`, `decoder_ones.v`, `fp_top.v`
@@ -101,7 +100,6 @@ Untuk membuat ulang file gabungan setelah mengubah kode: `bash sandbox/make_all_
 | **EDA Playground** (web) | Tempel desain di panel Design dan `tb_fp_top` di panel Testbench; pilih simulator Icarus Verilog atau lainnya; top = `tb_fp_top` |
 | **Vivado xsim** | Add Sources: desain (`rtl/`) sebagai Design Sources dan `tb/` sebagai Simulation Sources; Run Simulation, top = `tb_fp_top` |
 | **Verilator** (5.x) | `verilator --binary --timing --top-module tb_fp_top rtl/*.v tb/tb_fp_top.v` lalu jalankan `obj_dir/Vtb_fp_top` (belum diuji di sini) |
-| **Gowin EDA** | Hanya sintesis dan RTL (Schematic Viewer); tidak ada simulator bawaan, pakai salah satu simulator di atas |
 
 Pada tool apa pun, pola yang sama berlaku: simulasi → top `tb_fp_top`; sintesis → top `fp_top`.
 

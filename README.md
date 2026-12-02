@@ -10,8 +10,8 @@ Repo ini berisi kode **Verilog**, **testbench**, dan hasil **sintesis RTL**, dip
 
 | Folder | Isi | Jenis |
 |---|---|---|
-| [`rtl/`](rtl) | Kode Verilog desain: `dff_hc74.v`, `counter2bit.v`, `decoder_tens.v`, `decoder_ones.v`, `fp_top.v`, `clk_div.v` | **Verilog** (bisa disintesis) |
-| [`tb/`](tb) | `tb_fp_top.v`, `tb_clk_div.v` | **Testbench** (hanya untuk simulasi, tidak disintesis) |
+| [`rtl/`](rtl) | Kode Verilog desain: `dff_hc74.v`, `counter2bit.v`, `decoder_tens.v`, `decoder_ones.v`, `fp_top.v` | **Verilog** (bisa disintesis) |
+| [`tb/`](tb) | `tb_fp_top.v` | **Testbench** (hanya untuk simulasi, tidak disintesis) |
 | [`synthesis/`](synthesis) | Skrip sintesis (`synth.ys`, `run_yosys.sh`) dan hasilnya di `synthesis/output/`: diagram RTL (`rtl_*.svg`), diagram gate (`gate_fp_top.svg`), netlist (`fp_top_gate_netlist.v`), laporan jumlah gate (`laporan_gate.txt`) | **Sintesis RTL** |
 | [`sim/`](sim) | Skrip menjalankan simulasi (`run_iverilog.sh`, `sim_questa.do`) dan contoh hasil di `sim/hasil_contoh/` | Pendukung simulasi |
 | [`sandbox/`](sandbox) | `fp_all_in_one.v`: semua desain + testbench dalam satu file, untuk editor web satu-file | Pendukung |
@@ -29,7 +29,6 @@ Aturan praktis: file di **`rtl/`** adalah rangkaian, file di **`tb/`** adalah al
 | `decoder_tens` | Decoder digit kiri: A, 6, F, 3 |
 | `decoder_ones` | Decoder digit kanan: 9, 5, 1, d |
 | `fp_top` | **Top module**: counter + dua decoder |
-| `clk_div` | Pembagi clock untuk FPGA (di hardware solder, clock berasal dari NE555) |
 
 ## Mulai cepat
 
@@ -62,4 +61,4 @@ lihat **[`docs/PANDUAN_MENJALANKAN.md`](docs/PANDUAN_MENJALANKAN.md)**.
 
 Ringkasnya:
 - **Simulasi**: top = `tb_fp_top`, file = semua di `rtl/` + `tb/tb_fp_top.v`.
-- **Sintesis / RTL Viewer**: top = `fp_top`, file = hanya yang di `rtl/` (tanpa `tb/`, `clk_div.v` boleh dikecualikan).
+- **Sintesis / RTL Viewer**: top = `fp_top`, file = hanya yang di `rtl/` (tanpa `tb/`).

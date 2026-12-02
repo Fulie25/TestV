@@ -629,6 +629,6 @@ Writing dot description to `synthesis/output/gate_fp_top.dot'.
 Dumping module fp_top to page 1.
 Exec: dot -Tsvg 'synthesis/output/gate_fp_top.dot' > 'synthesis/output/gate_fp_top.svg.new' && mv 'synthesis/output/gate_fp_top.svg.new' 'synthesis/output/gate_fp_top.svg'
 
-End of script. Logfile hash: b74f6bc4da, CPU: user 0.05s system 0.00s, MEM: 12.46 MB peak
+End of script. Logfile hash: b74f6bc4da, CPU: user 0.06s system 0.02s, MEM: 12.57 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 59% 6x show (0 sec), 17% 1x abc (0 sec), ...
+Time spent: 57% 6x show (0 sec), 16% 1x abc (0 sec), ...

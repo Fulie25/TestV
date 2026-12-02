@@ -11,4 +11,4 @@ VCD info: dumpfile tb_fp_top.vcd opened for output.
 [220 ns] OK  state=01  tampil=65  tens=0100000  ones=0100100
 [224 ns] OK  state=00  tampil=A9  tens=0001000  ones=0000100
 HASIL: SEMUA BENAR (A9 -> 65 -> F1 -> 3D -> A9)
-tb/tb_fp_top.v:86: $finish called at 224000 (1ps)
+tb/tb_fp_top.v:104: $finish called at 224000 (1ps)
