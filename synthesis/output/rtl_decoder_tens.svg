@@ -113,7 +113,7 @@
 <polyline fill="none" stroke="black" points="227,-143 254,-143 "/>
 <text text-anchor="middle" x="240.5" y="-127.8" font-family="Times,serif" font-size="14.00">B</text>
 <polyline fill="none" stroke="black" points="254,-120 254,-166 "/>
-<text text-anchor="middle" x="280" y="-146.8" font-family="Times,serif" font-size="14.00">$9</text>
+<text text-anchor="middle" x="280" y="-146.8" font-family="Times,serif" font-size="14.00">$8</text>
 <text text-anchor="middle" x="280" y="-131.8" font-family="Times,serif" font-size="14.00">$and</text>
 <polyline fill="none" stroke="black" points="306,-120 306,-166 "/>
 <text text-anchor="middle" x="319" y="-139.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -132,7 +132,7 @@
 <polyline fill="none" stroke="black" points="227,-78 254,-78 "/>
 <text text-anchor="middle" x="240.5" y="-62.8" font-family="Times,serif" font-size="14.00">B</text>
 <polyline fill="none" stroke="black" points="254,-55 254,-101 "/>
-<text text-anchor="middle" x="280" y="-81.8" font-family="Times,serif" font-size="14.00">$10</text>
+<text text-anchor="middle" x="280" y="-81.8" font-family="Times,serif" font-size="14.00">$9</text>
 <text text-anchor="middle" x="280" y="-66.8" font-family="Times,serif" font-size="14.00">$and</text>
 <polyline fill="none" stroke="black" points="306,-55 306,-101 "/>
 <text text-anchor="middle" x="319" y="-74.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -149,7 +149,7 @@
 <polygon fill="none" stroke="black" points="90,-190 90,-228 191,-228 191,-190 90,-190"/>
 <text text-anchor="middle" x="103" y="-205.3" font-family="Times,serif" font-size="14.00">A</text>
 <polyline fill="none" stroke="black" points="116,-190 116,-228 "/>
-<text text-anchor="middle" x="140.5" y="-212.8" font-family="Times,serif" font-size="14.00">$6</text>
+<text text-anchor="middle" x="140.5" y="-212.8" font-family="Times,serif" font-size="14.00">$5</text>
 <text text-anchor="middle" x="140.5" y="-197.8" font-family="Times,serif" font-size="14.00">$not</text>
 <polyline fill="none" stroke="black" points="165,-190 165,-228 "/>
 <text text-anchor="middle" x="178" y="-205.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -166,7 +166,7 @@
 <polygon fill="none" stroke="black" points="90,-133 90,-171 191,-171 191,-133 90,-133"/>
 <text text-anchor="middle" x="103" y="-148.3" font-family="Times,serif" font-size="14.00">A</text>
 <polyline fill="none" stroke="black" points="116,-133 116,-171 "/>
-<text text-anchor="middle" x="140.5" y="-155.8" font-family="Times,serif" font-size="14.00">$8</text>
+<text text-anchor="middle" x="140.5" y="-155.8" font-family="Times,serif" font-size="14.00">$7</text>
 <text text-anchor="middle" x="140.5" y="-140.8" font-family="Times,serif" font-size="14.00">$not</text>
 <polyline fill="none" stroke="black" points="165,-133 165,-171 "/>
 <text text-anchor="middle" x="178" y="-148.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -185,7 +185,7 @@
 <polyline fill="none" stroke="black" points="228.5,-313 255.5,-313 "/>
 <text text-anchor="middle" x="242" y="-297.8" font-family="Times,serif" font-size="14.00">B</text>
 <polyline fill="none" stroke="black" points="255.5,-290 255.5,-336 "/>
-<text text-anchor="middle" x="280" y="-316.8" font-family="Times,serif" font-size="14.00">$5</text>
+<text text-anchor="middle" x="280" y="-316.8" font-family="Times,serif" font-size="14.00">$4</text>
 <text text-anchor="middle" x="280" y="-301.8" font-family="Times,serif" font-size="14.00">$xor</text>
 <polyline fill="none" stroke="black" points="304.5,-290 304.5,-336 "/>
 <text text-anchor="middle" x="317.5" y="-309.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -210,7 +210,7 @@
 <polyline fill="none" stroke="black" points="227,-248 254,-248 "/>
 <text text-anchor="middle" x="240.5" y="-232.8" font-family="Times,serif" font-size="14.00">B</text>
 <polyline fill="none" stroke="black" points="254,-225 254,-271 "/>
-<text text-anchor="middle" x="280" y="-251.8" font-family="Times,serif" font-size="14.00">$7</text>
+<text text-anchor="middle" x="280" y="-251.8" font-family="Times,serif" font-size="14.00">$6</text>
 <text text-anchor="middle" x="280" y="-236.8" font-family="Times,serif" font-size="14.00">$and</text>
 <polyline fill="none" stroke="black" points="306,-225 306,-271 "/>
 <text text-anchor="middle" x="319" y="-244.3" font-family="Times,serif" font-size="14.00">Y</text>

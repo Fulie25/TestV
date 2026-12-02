@@ -25,10 +25,11 @@ endmodule
 
 // ---------------- rtl/counter2bit.v ----------------
 `timescale 1ns/1ps
-// Counter naik 2-bit dari 2 D flip-flop (74HC74)
+// Counter naik 2-bit ASINKRON (ripple) dari 2 D flip-flop (74HC74)
 // S1 = MSB, S0 = LSB. Urutan: 00 -> 01 -> 10 -> 11 -> 00
-//   D0 = S0'          (Q' flip-flop 0 diumpankan ke D0)
-//   D1 = S1 xor S0    (gate XOR 74LS86)
+//   FF0 : CLK = clock luar,  D0 = S0'   (toggle tiap tepi naik clock)
+//   FF1 : CLK = S0' (Q' FF0), D1 = S1'  (toggle saat S0 turun 1->0)
+// Tidak ada gate di counter. Hanya 74HC74 (1 IC) dengan kabel Q' -> D dan Q' -> CLK.
 module counter2bit (
     input  wire clk,
     input  wire clr_n,
@@ -38,10 +39,10 @@ module counter2bit (
     output wire s0n
 );
     wire d0 = s0n;
-    wire d1 = s1 ^ s0;
+    wire d1 = s1n;
 
     dff_hc74 ff0 (.clk(clk), .clr_n(clr_n), .d(d0), .q(s0), .qn(s0n));
-    dff_hc74 ff1 (.clk(clk), .clr_n(clr_n), .d(d1), .q(s1), .qn(s1n));
+    dff_hc74 ff1 (.clk(s0n), .clr_n(clr_n), .d(d1), .q(s1), .qn(s1n));
 endmodule
 
 // ---------------- rtl/decoder_tens.v ----------------
@@ -113,7 +114,8 @@ endmodule
 // Testbench self-checking untuk fp_top (versi koreksi)
 // Pengecekan dilakukan pada tepi TURUN clock supaya tidak terjadi race dengan tepi naik.
 // Memeriksa: (1) urutan state 00->01->10->11->00, (2) pola segmen A9, 65, F1, 3D,
-//            (3) clear asinkron (CLR aktif LOW) mengembalikan ke A9.
+//            (3) clear asinkron (CLR aktif LOW) mengembalikan ke A9,
+//            (4) counter bersifat ASINKRON (ripple): clock FF1 = S0', dan S1 hanya berubah saat S0 turun.
 module tb_fp_top;
     reg  clk   = 1'b0;
     reg  clr_n = 1'b0;
@@ -169,6 +171,23 @@ module tb_fp_top;
                          $time, {s1,s0}, nama(st_diharapkan), seg_tens, seg_ones);
         end
     endtask
+
+    // 4) Cek counter asinkron (ripple)
+    time t_s0_turun = 0;
+    always @(negedge dut.u_cnt.s0) t_s0_turun = $time;
+    always @(s1) begin
+        if (clr_n && $time != 0 && $time != t_s0_turun) begin
+            $display("[%t] SALAH: S1 berubah tanpa S0 turun (bukan counter asinkron)", $time);
+            errors = errors + 1;
+        end
+    end
+    initial begin
+        #1;
+        if (dut.u_cnt.ff1.clk !== dut.u_cnt.s0n) begin
+            $display("SALAH: clock FF1 bukan S0' (bukan counter asinkron)");
+            errors = errors + 1;
+        end
+    end
 
     initial begin
         $timeformat(-9, 0, " ns", 8);

@@ -1,0 +1,14 @@
+VCD info: dumpfile tb_fp_top.vcd opened for output.
+[40 ns] OK  state=00  tampil=A9  tens=0001000  ones=0000100
+[60 ns] OK  state=01  tampil=65  tens=0100000  ones=0100100
+[80 ns] OK  state=10  tampil=F1  tens=0111000  ones=1001111
+[100 ns] OK  state=11  tampil=3D  tens=0000110  ones=1000010
+[120 ns] OK  state=00  tampil=A9  tens=0001000  ones=0000100
+[140 ns] OK  state=01  tampil=65  tens=0100000  ones=0100100
+[160 ns] OK  state=10  tampil=F1  tens=0111000  ones=1001111
+[180 ns] OK  state=11  tampil=3D  tens=0000110  ones=1000010
+[200 ns] OK  state=00  tampil=A9  tens=0001000  ones=0000100
+[220 ns] OK  state=01  tampil=65  tens=0100000  ones=0100100
+[224 ns] OK  state=00  tampil=A9  tens=0001000  ones=0000100
+HASIL: SEMUA BENAR (A9 -> 65 -> F1 -> 3D -> A9)
+tb/tb_fp_top.v:104: $finish called at 224000 (1ps)

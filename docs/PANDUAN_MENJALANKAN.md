@@ -14,7 +14,6 @@ Panduan ini umum untuk berbagai tool. Sebelum mulai, pahami tiga jenis file di r
 Aturan inti:
 - **Simulasi** = semua file `rtl/` + `tb/tb_fp_top.v`, **top = `tb_fp_top`**.
 - **Sintesis / RTL Viewer** = hanya file `rtl/`, **top = `fp_top`**. Jangan masukkan file `tb/`, karena testbench memakai delay (`#10`) yang tidak bisa disintesis.
-- `clk_div.v` tidak dipakai oleh `fp_top`; abaikan kecuali untuk FPGA.
 
 Daftar file desain yang dibutuhkan `fp_top`:
 `dff_hc74.v`, `counter2bit.v`, `decoder_tens.v`, `decoder_ones.v`, `fp_top.v`
@@ -52,29 +51,17 @@ Menghasilkan di `synthesis/output/`:
 - `rtl_fp_top.svg`, `rtl_counter2bit.svg`, `rtl_decoder_tens.svg`, `rtl_decoder_ones.svg`, `rtl_dff_hc74.svg`: gambar tingkat RTL.
 - `gate_fp_top.svg`: gambar setelah dipetakan ke gate dasar.
 - `fp_top_gate_netlist.v`: netlist gate-level.
-- `laporan_gate.txt`: jumlah cell (2 flip-flop, 6 gate).
+- `laporan_gate.txt`: jumlah cell (2 flip-flop, 7 gate termasuk 2 NOT untuk `D = Q'`).
 
 Buka file `.svg` dengan browser.
 
-## 3. Quartus Prime (Lite) (belum diuji di sini; langkah mengikuti alur standar Quartus)
+## 3. Quartus Prime Lite
 
-Nama menu bisa sedikit berbeda antar versi.
+Panduan lengkap dari nol (instal, lisensi Questa gratis, proyek, RTL Viewer, testbench NativeLink) ada di
+[`README.md`](../README.md) bagian 0 sampai 3. Langkah Quartus belum diuji langsung di sini.
 
-**Membuat proyek**
-1. File → New Project Wizard. Nama proyek dan top-level entity: `fp_top`.
-2. Add Files: `rtl/dff_hc74.v`, `rtl/counter2bit.v`, `rtl/decoder_tens.v`, `rtl/decoder_ones.v`, `rtl/fp_top.v` (tanpa file `tb/`).
-3. Device: pilih apa saja (tidak berpengaruh untuk RTL).
-4. EDA Tool Settings: Simulation = Questa Intel FPGA, Format = Verilog HDL.
-
-**Cek sintaks + RTL Viewer**
-1. Processing → Start → Start Analysis & Elaboration. Panel Messages harus tanpa error.
-2. Tools → Netlist Viewers → RTL Viewer. Screenshot untuk laporan.
-
-**Simulasi testbench**
-- Cara A (langsung di Questa): buka Questa, File → Change Directory ke **root repo**, lalu ketik di Transcript: `do sim/sim_questa.do`
-- Cara B (NativeLink dari Quartus): Assignments → Settings → EDA Tool Settings → Simulation, isi Test Benches → New dengan Top level module `tb_fp_top` dan tambahkan `tb/tb_fp_top.v`. Lalu Tools → Run Simulation Tool → RTL Simulation.
-
-Catatan: Questa Intel FPGA Starter Edition bisa meminta file lisensi gratis dari Intel.
+Ringkas: proyek dengan top `fp_top` dan lima file `rtl/` (tanpa `tb/`); simulasi lewat Questa Intel FPGA dengan test bench `tb_fp_top`
+atau `do sim/sim_questa.do` dari root repo.
 
 ## 4. Sandbox Chip Merah Putih by Peruri (platform web)
 
@@ -101,7 +88,6 @@ Untuk membuat ulang file gabungan setelah mengubah kode: `bash sandbox/make_all_
 | **EDA Playground** (web) | Tempel desain di panel Design dan `tb_fp_top` di panel Testbench; pilih simulator Icarus Verilog atau lainnya; top = `tb_fp_top` |
 | **Vivado xsim** | Add Sources: desain (`rtl/`) sebagai Design Sources dan `tb/` sebagai Simulation Sources; Run Simulation, top = `tb_fp_top` |
 | **Verilator** (5.x) | `verilator --binary --timing --top-module tb_fp_top rtl/*.v tb/tb_fp_top.v` lalu jalankan `obj_dir/Vtb_fp_top` (belum diuji di sini) |
-| **Gowin EDA** | Hanya sintesis dan RTL (Schematic Viewer); tidak ada simulator bawaan, pakai salah satu simulator di atas |
 
 Pada tool apa pun, pola yang sama berlaku: simulasi → top `tb_fp_top`; sintesis → top `fp_top`.
 
